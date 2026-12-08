@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #240b18, #511c35, #170c19);
+    color: #fff0f4;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: #e85d91;
+    filter: blur(130px);
+    opacity: 0.2;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.tag {
+    color: #f8a9c5;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 14vw, 90px);
+    font-weight: 400;
+    color: #ffd1df;
+    text-shadow: 0 0 25px #ff80ad55;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #eebdce;
+    margin-top: 12px;
+}
+
+.cake {
+    font-size: 75px;
+    margin: 35px 0 25px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ff80ad55);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.message-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px 23px;
+    border: 1px solid #ffffff25;
+    border-radius: 22px;
+    background: #ffffff0d;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px #00000030;
+    margin-bottom: 28px;
+}
+
+.message-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #fce5ed;
+}
+
+button {
+    background: linear-gradient(120deg, #f58db2, #d94d83);
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 30px #ec669755;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+#surprise {
+    display: none;
+    max-width: 390px;
+    margin-top: 30px;
+    animation: appear 1s ease forwards;
+}
+
+#surprise h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #ffb4cd;
+    margin-bottom: 15px;
+}
+
+#surprise p {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.9;
+    font-size: 15px;
+    color: #ffe5ed;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8db5;
+    opacity: 0.6;
+    animation: rise linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    font-size: 11px;
+    color: #d9a2b5;
+    margin-top: 35px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 400px) {
+    .message-card { padding: 23px 17px; }
+    .message-card p { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+<div class="glow"></div>
+
+<main class="container">
+
+    <div class="tag">A special day · A special soul</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <div class="subtitle">
+        Today, the world celebrates you. ♡
+    </div>
+
+    <div class="cake">🎂</div>
+
+    <div class="message-card">
+        <p>
+            Another year of you existing in this world,
+            and somehow that makes it a little more beautiful.
+            <br><br>
+            May life be gentle with you, may your dreams
+            find their way to you, and may happiness
+            always find a reason to stay.
+        </p>
+    </div>
+
+    <button onclick="revealSurprise()">
+        Open your little surprise ♡
+    </button>
+
+    <section id="surprise">
+        <h2>A wish, just for you...</h2>
+        <p>
+            I hope this new chapter brings you everything
+            your heart has quietly wished for.
+            More beautiful beginnings, unexpected victories,
+            peaceful moments, and countless reasons to smile.
+            <br><br>
+            Never forget how special you are.
+            You deserve all the beautiful things life has to offer.
+            <br><br>
+            <span style="color:#ff9fbe">With lots of love, ♡</span>
+        </p>
+        <div style="font-size:35px;margin-top:20px;">💗 ✨ 💗</div>
+    </section>
+
+    <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+
+</main>
+
+<script>
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = ['♡', '♥', '✧'][Math.floor(Math.random()*3)];
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.fontSize = (12 + Math.random()*20) + 'px';
+    heart.style.animationDuration = (5 + Math.random()*7) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 450);
+
+// Confetti animation
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+let particles = [];
+
+function launchConfetti() {
+    particles = [];
+
+    for (let i = 0; i < 180; i++) {
+        particles.push({
+            x: Math.random()*canvas.width,
+            y: -Math.random()*canvas.height,
+            size: Math.random()*7+3,
+            speed: Math.random()*4+2,
+            angle: Math.random()*6,
+            spin: Math.random()*0.2,
+            color: ['#ff9fbe','#ffd166','#ffffff','#e879a5','#d7a6ff'][Math.floor(Math.random()*5)]
+        });
+    }
+}
+
+function animateConfetti() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i) => {
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+        ctx.restore();
+
+        p.y += p.speed;
+        p.x += Math.sin(p.angle)*1.5;
+        p.angle += p.spin;
+
+        if(p.y > canvas.height+20) particles.splice(i,1);
+    });
+
+    requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+// Surprise reveal
+function revealSurprise() {
+    const surprise = document.getElementById('surprise');
+    surprise.style.display = 'block';
+    launchConfetti();
+
+    document.querySelector('button').innerText = 'A little more love for you ♡';
+    document.querySelector('button').disabled = true;
+
+    setTimeout(() => {
+        document.querySelector('button').disabled = false;
+    }, 2000);
+
+    surprise.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+
+</body>
+</html>
